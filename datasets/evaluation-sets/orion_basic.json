@@ -1,0 +1,47 @@
+{
+  "dataset_id": "orion_basic",
+  "name": "Orion Analytics Basic Evaluation",
+  "description": "Core retrieval queries",
+  "source_corpus": "orion_analytics",
+  "version": "1.0",
+  "created_at": "2026-05-23T16:49:35.970539",
+  "metadata": {},
+  "queries": [
+    {
+      "id": "q001",
+      "question": "how does anomaly detection work",
+      "relevant_document_ids": [
+        "docs-03",
+        "blog-02"
+      ],
+      "ground_truth_answer": null,
+      "difficulty": "medium",
+      "query_type": "factual",
+      "metadata": {}
+    },
+    {
+      "id": "q002",
+      "question": "setting up data connectors",
+      "relevant_document_ids": [
+        "docs-08",
+        "docs-09"
+      ],
+      "ground_truth_answer": null,
+      "difficulty": "medium",
+      "query_type": "factual",
+      "metadata": {}
+    },
+    {
+      "id": "q003",
+      "question": "dashboard export not working",
+      "relevant_document_ids": [
+        "support-08",
+        "support-09"
+      ],
+      "ground_truth_answer": null,
+      "difficulty": "medium",
+      "query_type": "factual",
+      "metadata": {}
+    }
+  ]
+}

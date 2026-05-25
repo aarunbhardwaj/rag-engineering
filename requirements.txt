@@ -1,0 +1,32 @@
+# Prefer: uv sync
+# Legacy pip export — source of truth is pyproject.toml
+sentence-transformers 
+faiss-cpu
+rank-bm25==0.2.2
+networkx==3.3
+matplotlib==3.9.0
+tiktoken==0.7.0
+nltk==3.9.1
+python-dotenv==1.0.1
+openai==1.35.0
+anthropic==0.29.0
+jupyter==1.0.0
+notebook==7.2.0
+numpy==1.26.4
+scikit-learn==1.5.0
+
+# Advanced series (NB10–NB26, evaluation)
+pylate
+torch>=2.0.0
+ragas>=0.1
+deepeval>=0.21
+llmlingua>=0.2
+qdrant-client>=1.9
+matplotlib-venn>=0.11
+datasets>=2.14.0
+
+# Production track optional (NB27+, monitoring dashboard)
+streamlit>=1.28.0
+plotly>=5.18.0
+aiohttp>=3.9.0
+einops>=0.7.0
