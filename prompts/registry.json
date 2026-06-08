@@ -1,0 +1,64 @@
+{
+  "prompts": [
+    {
+      "key": "rag/system",
+      "file": "rag/system.md",
+      "version": "1.0.0",
+      "status": "deprecated",
+      "description": "Original RAG system prompt. No structured output.",
+      "created_at": "2024-01-10",
+      "deprecated_at": "2024-03-01",
+      "successor": "rag/system_v2"
+    },
+    {
+      "key": "rag/system_v2",
+      "file": "rag/system_v2.md",
+      "version": "2.0.0",
+      "status": "stable",
+      "description": "Tightened citation rules; mandatory [N] format; removed tone variable.",
+      "created_at": "2024-03-01",
+      "deprecated_at": null,
+      "successor": null
+    },
+    {
+      "key": "rag/system_v3",
+      "file": "rag/system_v3.md",
+      "version": "3.0.0",
+      "status": "canary",
+      "description": "Structured JSON output. Citations as array. Confidence field.",
+      "created_at": "2024-05-01",
+      "deprecated_at": null,
+      "successor": null
+    },
+    {
+      "key": "rag/user_query",
+      "file": "rag/user_query.md",
+      "version": "1.0.0",
+      "status": "stable",
+      "description": "User turn template with optional history injection.",
+      "created_at": "2024-01-10",
+      "deprecated_at": null,
+      "successor": null
+    },
+    {
+      "key": "eval/faithfulness",
+      "file": "eval/faithfulness_judge.md",
+      "version": "1.0.0",
+      "status": "stable",
+      "description": "Faithfulness LLM judge with per-claim verdicts.",
+      "created_at": "2024-02-01",
+      "deprecated_at": null,
+      "successor": null
+    },
+    {
+      "key": "agent/react",
+      "file": "agent/react.md",
+      "version": "1.0.0",
+      "status": "stable",
+      "description": "ReAct agent protocol with tool list injection.",
+      "created_at": "2024-02-15",
+      "deprecated_at": null,
+      "successor": null
+    }
+  ]
+}

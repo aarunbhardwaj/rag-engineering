@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG Engineering — Open Source Curriculum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:         #0f0e0c;
+  --ink-mid:     #2e2c28;
+  --ink-soft:    #6a6660;
+  --ink-ghost:   #a8a49e;
+  --paper:       #faf8f4;
+  --paper-warm:  #f3f0e8;
+  --paper-rule:  #e2ddd6;
+  --signal:      #b84008;
+  --signal-pale: #fdf0eb;
+  --code-bg:     #f2efe8;
+
+  --f-display: 'Cormorant Garamond', Georgia, serif;
+  --f-body:    'Outfit', sans-serif;
+  --f-italic:  'DM Sans', sans-serif;
+  --f-mono:    'JetBrains Mono', monospace;
+  --page-w:    860px;
+  --rule:      1px solid var(--paper-rule);
+}
+
+html { font-size: 16px; }
+body {
+  background: #d8d4cc;
+  font-family: var(--f-body);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── SHEET ── */
+.sheet {
+  width: var(--page-w);
+  margin: 24px auto;
+  background: var(--paper);
+  box-shadow: 0 2px 40px rgba(0,0,0,0.13), 0 1px 3px rgba(0,0,0,0.07);
+}
+
+/* ── TOP SIGNAL BAR ── */
+.top-bar {
+  height: 3px;
+  background: var(--signal);
+}
+
+/* ── MASTHEAD ── */
+.masthead {
+  padding: 28px 60px 24px;
+  border-bottom: var(--rule);
+}
+
+.pre-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.pre-tag {
+  font-family: var(--f-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: white;
+  background: var(--signal);
+  padding: 4px 10px;
+}
+
+.pre-meta {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+}
+
+.pre-meta span {
+  color: var(--ink-soft);
+}
+
+/* Big headline */
+.headline {
+  font-family: var(--f-display);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  max-width: 680px;
+  margin-bottom: 16px;
+}
+
+.headline em {
+  font-style: italic;
+  color: var(--signal);
+}
+
+/* Subhead — the actual pitch */
+.subhead {
+  font-family: var(--f-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink-mid);
+  max-width: 600px;
+  margin-bottom: 20px;
+}
+
+.subhead strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Proof strip under headline */
+.proof-strip {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-top: 4px;
+}
+
+.proof-item {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.proof-num {
+  font-family: var(--f-display);
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.proof-num.accent { color: var(--signal); }
+
+.proof-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+}
+
+.proof-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--paper-rule);
+}
+
+/* ── BODY: TWO COLUMNS ── */
+.body-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 300px;
+}
+
+.col-divider { background: var(--paper-rule); }
+
+/* ── LEFT COLUMN ── */
+.col-main {
+  padding: 28px 44px 28px 60px;
+}
+
+.col-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  padding-bottom: 12px;
+  border-bottom: var(--rule);
+  margin-bottom: 22px;
+}
+
+/* The insight block — the real hook */
+.insight-block {
+  background: var(--signal-pale);
+  border-left: 3px solid var(--signal);
+  padding: 16px 18px;
+  margin-bottom: 20px;
+}
+
+.insight-block .ib-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--signal);
+  margin-bottom: 10px;
+}
+
+.insight-block p {
+  font-family: var(--f-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.insight-block p strong { font-weight: 700; }
+
+/* Code block */
+.code-wrap { margin-bottom: 20px; }
+
+.code-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  margin-bottom: 8px;
+}
+
+.code-block {
+  background: var(--code-bg);
+  border-left: 3px solid var(--ink-ghost);
+  padding: 18px 20px;
+  overflow: auto;
+}
+
+.code-block code {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  line-height: 1.85;
+  color: var(--ink-mid);
+  white-space: pre;
+  display: block;
+}
+
+.code-block .cm  { color: var(--ink-ghost); font-style: italic; }
+.code-block .kw  { color: var(--signal); font-weight: 500; }
+.code-block .str { color: #2e6e44; }
+.code-block .num { color: #1a5fa8; }
+.code-block .bad { color: var(--signal); font-weight: 500; }
+
+/* Why it matters note */
+.why-note {
+  font-family: var(--f-body);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  border-top: var(--rule);
+  padding-top: 16px;
+}
+
+.why-note strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ── RIGHT COLUMN ── */
+.col-side {
+  padding: 28px 36px 28px;
+  background: var(--paper-warm);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Notebook structure */
+.nb-structure {
+  margin-bottom: 20px;
+}
+
+.side-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  padding-bottom: 12px;
+  border-bottom: var(--rule);
+  margin-bottom: 18px;
+}
+
+.structure-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sstep {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid transparent;
+  position: relative;
+}
+
+.sstep:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 30px;
+  height: 9px;
+  width: 1px;
+  background: var(--paper-rule);
+}
+
+.sstep-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--signal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--f-body);
+  font-size: 9px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0;
+}
+
+.sstep-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.sstep-sub {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+/* Audience callout */
+.audience-block {
+  border-top: var(--rule);
+  padding-top: 16px;
+}
+
+.aud-item {
+  padding: 14px 0;
+  border-bottom: var(--rule);
+}
+
+.aud-item:last-child { border-bottom: none; }
+
+.aud-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--signal);
+  margin-bottom: 5px;
+}
+
+.aud-desc {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-mid);
+  line-height: 1.55;
+}
+
+/* ── CURRICULUM STRIP ── */
+.curriculum {
+  padding: 20px 60px;
+  border-top: var(--rule);
+  border-bottom: var(--rule);
+  background: var(--paper-warm);
+}
+
+.curr-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  margin-bottom: 14px;
+}
+
+.curr-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.curr-item {
+  padding: 0 18px 0 0;
+  border-right: var(--rule);
+}
+
+.curr-item:first-child { padding-left: 0; }
+.curr-item:last-child  { border-right: none; }
+
+.curr-range {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-ghost);
+  margin-bottom: 5px;
+}
+
+.curr-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+
+/* ── CTA FOOTER ── */
+.cta-footer {
+  padding: 20px 60px;
+  display: block;
+}
+
+.cta-message {
+  max-width: 400px;
+}
+
+.cta-headline {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.cta-sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* Buttons in right column top */
+.side-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: var(--rule);
+}
+
+.side-cta .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.cta-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  font-family: var(--f-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 11px 20px;
+  border: 2px solid;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #9a3406;
+  border-color: #9a3406;
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn-secondary:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ── BOTTOM BAR ── */
+.bottom-bar {
+  height: 3px;
+  background: var(--paper-rule);
+}
+
+@media print {
+  body { background: white; }
+  .sheet { 
+    width: 100%; 
+    margin: 0; 
+    box-shadow: none; 
+    transform: scale(0.95);
+    transform-origin: top left;
+  }
+  @page { 
+    margin: 0.5in; 
+    size: A4 portrait; 
+  }
+  .masthead { padding: 20px 40px 16px; }
+  .col-main { padding: 20px 32px 20px 40px; }
+  .col-side { padding: 20px 28px 20px; }
+  .curriculum { padding: 16px 40px; }
+  .cta-footer { padding: 16px 40px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="pre-line">
+      <span class="pre-tag">Free · Open Source</span>
+      <span class="pre-meta">RAG Engineering Curriculum &nbsp;·&nbsp; <span>Notebook 01 of 62 released</span></span>
+    </div>
+
+    <h1 class="headline">
+      I built the RAG curriculum<br>
+      <em>I wish had existed</em><br>
+      when I started. It's free.
+    </h1>
+
+    <p class="subhead">
+      62 structured notebooks — from a naive dense retrieval baseline all the way to ColBERT, SPLADE, Graph RAG, and enterprise production infrastructure. Every notebook follows the same rigorous structure: <strong>concept → build → eval → failure analysis.</strong> No hand-waving. No 100-line magic wrappers.
+    </p>
+
+    <div class="proof-strip">
+      <div class="proof-item">
+        <span class="proof-num accent">62</span>
+        <span class="proof-lbl">Notebooks</span>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <span class="proof-num">7</span>
+        <span class="proof-lbl">Context Mgmt Modules</span>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <span class="proof-num">1</span>
+        <span class="proof-lbl">Free Weekly Session</span>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <span class="proof-num">0</span>
+        <span class="proof-lbl">Paywalls</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY GRID -->
+  <div class="body-grid">
+
+    <!-- LEFT: The insight -->
+    <div class="col-main">
+      <div class="col-label">Why Most RAG Systems Silently Fail</div>
+
+      <div class="insight-block">
+        <div class="ib-label">The root problem</div>
+        <p>
+          When your RAG system gives a wrong answer, engineers reach for a better model.
+          <strong>That's almost always the wrong fix.</strong>
+          The failure happened upstream — in how you chunked, retrieved, ranked, or assembled context.
+          Notebook 01 demonstrates this with one specific, reproducible example.
+        </p>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-label">Notebook 01 — Exact-Match Failure Mode (Dense Retrieval)</div>
+        <div class="code-block"><code><span class="cm"># Query containing an exact error code — common in support/ops RAG</span>
+<span class="kw">query</span>    = <span class="str">"what causes error code OA-4051?"</span>
+embedding = model.encode(query)   <span class="cm"># 384-dim sentence-transformer</span>
+scores    = index.search(embedding, k=3)
+
+<span class="cm"># Cosine similarity results:</span>
+<span class="bad"># → 0.07, 0.06, 0.05  ← correct doc exists in index, never retrieved</span>
+<span class="cm"># Semantic search has no concept of "OA-4051" as a token.</span>
+<span class="cm"># Fix: hybrid retrieval (dense + BM25). Covered in Notebook 05.</span></code></div>
+      </div>
+
+      <p class="why-note">
+        This isn't an edge case, <strong>exact identifiers, product codes, error strings, and proper nouns all fail in pure semantic search.</strong>
+        The curriculum shows you where dense-only retrieval breaks, why, and how to fix it systematically — not just patch it.
+      </p>
+    </div>
+
+    <div class="col-divider"></div>
+
+    <!-- RIGHT: Structure + Who it's for -->
+    <div class="col-side">
+
+      <!-- CTA BUTTONS — top of right column -->
+      <div class="side-cta">
+        <a class="btn btn-primary" href="https://github.com/aarunbhardwaj/rag-engineering/tree/main" target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
+          Star on GitHub — It's Free
+        </a>
+        <a class="btn btn-secondary" href="https://chat.whatsapp.com/DQi9UYMtb1N8SShRlfJyBH?mode=gi_t" target="_blank">
+          Join the Free Weekly Session
+        </a>
+      </div>
+
+      <div class="nb-structure">
+        <div class="side-label">Every Notebook, Same Rigour</div>
+        <div class="structure-steps">
+          <div class="sstep">
+            <div class="sstep-dot">01</div>
+            <div><div class="sstep-name">Concept</div><div class="sstep-sub">Why this problem exists</div></div>
+          </div>
+          <div class="sstep">
+            <div class="sstep-dot">02</div>
+            <div><div class="sstep-name">Build</div><div class="sstep-sub">From scratch, no magic</div></div>
+          </div>
+          <div class="sstep">
+            <div class="sstep-dot">03</div>
+            <div><div class="sstep-name">Demo</div><div class="sstep-sub">Working implementation</div></div>
+          </div>
+          <div class="sstep">
+            <div class="sstep-dot">04</div>
+            <div><div class="sstep-name">Eval</div><div class="sstep-sub">Precision@K, MRR, NDCG</div></div>
+          </div>
+          <div class="sstep">
+            <div class="sstep-dot">05</div>
+            <div><div class="sstep-name">Failure Analysis</div><div class="sstep-sub">Where this breaks next</div></div>
+          </div>
+          <div class="sstep">
+            <div class="sstep-dot">06</div>
+            <div><div class="sstep-name">Takeaway</div><div class="sstep-sub">What to carry forward</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="audience-block">
+        <div class="side-label">Who This Is For</div>
+        <div class="aud-item">
+          <div class="aud-tag">Just starting out</div>
+          <div class="aud-desc">Build solid foundations before you touch LangChain. Understand the retrieval layer you'll spend the most time debugging.</div>
+        </div>
+        <div class="aud-item">
+          <div class="aud-tag">Already building in prod</div>
+          <div class="aud-desc">If your RAG eval numbers are stuck, the curriculum isolates exactly which layer is failing and why.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CURRICULUM STRIP -->
+  <div class="curriculum">
+    <div class="curr-label">Curriculum Progression — Naive Retrieval → Enterprise Production</div>
+    <div class="curr-grid">
+      <div class="curr-item">
+        <div class="curr-range">NB 01–04</div>
+        <div class="curr-name">Dense Retrieval + Chunking Strategies</div>
+      </div>
+      <div class="curr-item" style="padding-left:18px">
+        <div class="curr-range">NB 05–10</div>
+        <div class="curr-name">Hybrid Retrieval BM25 + RRF</div>
+      </div>
+      <div class="curr-item" style="padding-left:18px">
+        <div class="curr-range">NB 11–18</div>
+        <div class="curr-name">Query Rewriting + Graph RAG</div>
+      </div>
+      <div class="curr-item" style="padding-left:18px">
+        <div class="curr-range">NB 19–25</div>
+        <div class="curr-name">ColBERT · SPLADE · Sparse Encoders</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA FOOTER -->
+  <div class="cta-footer">
+    <div class="cta-message">
+      <div class="cta-headline">Learn it deeply, not just quickly.</div>
+      <p class="cta-sub">I run a free weekly session for engineers who want to work through these systems together — not just clone and forget. The repo is public. The community is free. Both are worth your time.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

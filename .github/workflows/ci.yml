@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --all-groups
+
+      - name: Generate evaluation datasets
+        run: uv run python tools/create_evaluation_datasets.py
+
+      - name: Run tests
+        run: uv run pytest tests/ -q
+
+      - name: Validate notebook JSON
+        run: |
+          uv run python - <<'PY'
+          import json
+          from pathlib import Path
+          bad = []
+          for p in Path("notebooks").glob("*.ipynb"):
+              try:
+                  json.loads(p.read_text())
+              except Exception as e:
+                  bad.append(f"{p}: {e}")
+          if bad:
+              raise SystemExit("\n".join(bad))
+          print(f"OK: {len(list(Path('notebooks').glob('*.ipynb')))} notebooks")
+          PY
+
+      - name: Smoke benchmark runner
+        run: |
+          uv run python tools/benchmark-runner/benchmark_runner/cli.py evaluate \
+            --dataset orion_basic --k 3 --output /tmp/bench.json
+          test -f /tmp/bench.json
