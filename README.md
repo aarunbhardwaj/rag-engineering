@@ -1,13 +1,12 @@
 # RAG Engineering Tutorial Series
 
-A hands-on, progressive tutorial series teaching RAG from first principles through **production engineering**. The curriculum includes **63 Jupyter notebooks** (00 harness + 01–62) organized in 13 stages, all using a shared fictional SaaS corpus — **Orion Analytics**.
+A hands-on, progressive tutorial series teaching RAG from first principles through **production engineering**. The curriculum includes **63 Jupyter notebooks** (00 harness + 01–62) organized in 13 stages, plus a **7-notebook Context Engineering track** (A–G), all using a shared fictional SaaS corpus — **Orion Analytics**.
 
-- **Notebooks 01–26**: Core techniques (retrieval, chunking, evaluation, generation-time RAG, deployment)
-- **Notebooks 27–62**: Production engineering, enterprise projects, and infrastructure
+- **Stage 1–8 (NB 01–26)**: Core techniques — retrieval, chunking, evaluation, generation-time RAG, deployment
+- **Stage 9–13 (NB 27–62)**: Production engineering, enterprise verticals, and infrastructure
+- **Context Engineering (A–G)**: Context window management, prompt engineering, multi-turn memory, and observability
 
-See the full map: **[notebooks/README.md](notebooks/README.md)** (all 62 notebooks with paths and API requirements).
-
-No paid embedding APIs required for many notebooks (e.g. 01–04, 10–12, 15, 18–19, 24–25, 27–34). LLM-assisted notebooks use `gpt-4o-mini` or `claude-haiku-3-5` (< $0.50 for the original 26-notebook core path).
+No paid embedding APIs required for the majority of notebooks. LLM-assisted notebooks (marked **Yes**) use `gpt-4o-mini` or `claude-haiku-3-5` — the full series costs < $0.50 in API calls.
 
 ---
 
@@ -48,48 +47,94 @@ print('Shared module OK —', len(DOCUMENTS), 'documents loaded')
 
 ---
 
-## Learning Path (Core 01–26)
-
-The table below lists the original core series. Notebooks **27–62** extend into async pipelines, governance, enterprise verticals, and infrastructure — see [notebooks/README.md](notebooks/README.md).
+## Complete Learning Path (00–62)
 
 | # | Notebook | Title | API Key? | Est. Time |
 |---|----------|-------|----------|-----------|
+| 00 | [00_evaluation_harness](notebooks/00_evaluation_harness.ipynb) | Evaluation Harness: Cross-Notebook Retrieval Baseline | No | ~20 min |
+| **Stage 1 — Foundations** |||||
 | 01 | [01_naive_rag](notebooks/01_naive_rag.ipynb) | Naive RAG: Dense Retrieval Baseline | No | ~20 min |
 | 02 | [02_chunking_strategies](notebooks/02_chunking_strategies.ipynb) | Chunking Strategies: Fixed, Sentence, and Semantic | No | ~25 min |
 | 03 | [03_hybrid_retrieval](notebooks/03_hybrid_retrieval.ipynb) | Hybrid Retrieval: BM25 + Dense + RRF | No | ~25 min |
 | 04 | [04_reranking](notebooks/04_reranking.ipynb) | Re-ranking: Cross-Encoder Precision | No | ~20 min |
+| **Stage 2 — Query Intelligence** |||||
 | 05 | [05_query_rewriting](notebooks/05_query_rewriting.ipynb) | Query Rewriting: LLM-Assisted Disambiguation | Yes | ~20 min |
 | 06 | [06_multi_query](notebooks/06_multi_query.ipynb) | Multi-Query Expansion: Maximise Retrieval Coverage | Yes | ~20 min |
 | 07 | [07_hyde](notebooks/07_hyde.ipynb) | HyDE: Hypothetical Document Embeddings | Yes | ~20 min |
+| **Stage 3 — Core Retrieval** |||||
 | 08 | [08_graph_rag](notebooks/08_graph_rag.ipynb) | Graph RAG: Knowledge Graph for Multi-Hop Queries | Yes | ~30 min |
 | 09 | [09_agentic_retrieval](notebooks/09_agentic_retrieval.ipynb) | Agentic Retrieval: Intent-Driven Tool Selection | Yes | ~30 min |
+| **Stage 4 — Models & Index** |||||
 | 10 | [10_colbert](notebooks/10_colbert.ipynb) | ColBERT: Late Interaction Retrieval | No | ~25 min |
 | 11 | [11_embedding_benchmarking](notebooks/11_embedding_benchmarking.ipynb) | Embedding Benchmarking: Choosing the Right Model | No | ~20 min |
 | 12 | [12_quantized_indexes](notebooks/12_quantized_indexes.ipynb) | Quantized Indexes: Memory-Efficient Vector Search | No | ~25 min |
+| **Stage 5 — Advanced Chunking** |||||
 | 13 | [13_contextual_retrieval](notebooks/13_contextual_retrieval.ipynb) | Contextual Retrieval: LLM-Augmented Chunk Context | Yes | ~25 min |
 | 14 | [14_proposition_chunking](notebooks/14_proposition_chunking.ipynb) | Proposition Chunking: Atomic Fact Extraction | Yes | ~25 min |
 | 15 | [15_parent_child_chunking](notebooks/15_parent_child_chunking.ipynb) | Parent-Child Chunking: Retrieve Small, Return Large | No | ~20 min |
+| **Stage 6 — Evaluation** |||||
 | 16 | [16_ragas](notebooks/16_ragas.ipynb) | RAGAS: Automated RAG Evaluation Framework | Yes | ~25 min |
 | 17 | [17_deepeval](notebooks/17_deepeval.ipynb) | DeepEval: LLM-as-Judge Evaluation Suite | Yes | ~25 min |
 | 18 | [18_splade](notebooks/18_splade.ipynb) | SPLADE: Learned Sparse Retrieval | No | ~25 min |
 | 19 | [19_mmr](notebooks/19_mmr.ipynb) | MMR: Maximum Marginal Relevance for Diversity | No | ~15 min |
+| **Stage 7 — Generation-Time RAG** |||||
 | 20 | [20_flare](notebooks/20_flare.ipynb) | FLARE: Forward-Looking Active Retrieval | Yes | ~25 min |
 | 21 | [21_self_rag](notebooks/21_self_rag.ipynb) | Self-RAG: Reflection Tokens for Adaptive Retrieval | Yes | ~25 min |
 | 22 | [22_llmlingua](notebooks/22_llmlingua.ipynb) | LLMLingua: Prompt Compression for Efficient Generation | Yes | ~20 min |
 | 23 | [23_context_ordering](notebooks/23_context_ordering.ipynb) | Context Ordering: Lost-in-the-Middle Mitigation | Yes | ~20 min |
+| **Stage 8 — Deployment** |||||
 | 24 | [24_qdrant](notebooks/24_qdrant.ipynb) | Qdrant: Production-Grade Filtered Vector Retrieval | No | ~25 min |
 | 25 | [25_semantic_caching](notebooks/25_semantic_caching.ipynb) | Semantic Caching: Skip Redundant Retrieval and Generation | No | ~20 min |
 | 26 | [26_tracing](notebooks/26_tracing.ipynb) | Tracing: Stage-Level Latency and Token Instrumentation | Yes | ~20 min |
-
-### Extended track (27–62)
-
-| Range | Topics |
-|-------|--------|
-| 27–34 | Async pipelines, streaming, batching, failover, ACL, audit, cost, governance |
-| 35–42 | Multimodal, temporal, multilingual, code RAG, memory, federated search |
-| 43–46 | Enterprise: legal, medical, financial, technical documentation |
-| 47–50 | Apps: support, code assistant, research, incident response |
-| 51–62 | Infrastructure: scaling, caching, monitoring, security, privacy |
+| **Stage 9 — Production Engineering** |||||
+| 27 | [27_async_pipelines](notebooks/27_async_pipelines.ipynb) | Async Pipelines: Concurrent Retrieval | No | ~25 min |
+| 28 | [28_streaming_responses](notebooks/28_streaming_responses.ipynb) | Streaming Responses: Token-by-Token Delivery | No | ~25 min |
+| 29 | [29_batch_processing](notebooks/29_batch_processing.ipynb) | Batch Processing: High-Throughput Indexing | No | ~25 min |
+| 30 | [30_failover_systems](notebooks/30_failover_systems.ipynb) | Failover Systems: Redundancy and Recovery | No | ~25 min |
+| 31 | [31_access_control](notebooks/31_access_control.ipynb) | Access Control: Multi-Tenant Retrieval | No | ~25 min |
+| 32 | [32_audit_logging](notebooks/32_audit_logging.ipynb) | Audit Logging: Compliance and Governance | No | ~25 min |
+| 33 | [33_cost_monitoring](notebooks/33_cost_monitoring.ipynb) | Cost Monitoring: Usage Tracking | No | ~20 min |
+| 34 | [34_data_governance](notebooks/34_data_governance.ipynb) | Data Governance: Lineage and Privacy | No | ~25 min |
+| **Stage 10 — Advanced Topics** |||||
+| 35 | [35_multimodal_rag](notebooks/35_multimodal_rag.ipynb) | Multimodal RAG: Text and Image Retrieval | No | ~25 min |
+| 36 | [36_temporal_rag](notebooks/36_temporal_rag.ipynb) | Temporal RAG: Time-Aware Retrieval | No | ~25 min |
+| 37 | [37_cross_language](notebooks/37_cross_language.ipynb) | Cross-Language RAG: Multilingual Retrieval | No | ~25 min |
+| 38 | [38_code_rag](notebooks/38_code_rag.ipynb) | Code RAG: Repository Understanding | No | ~25 min |
+| 39 | [39_memory_systems](notebooks/39_memory_systems.ipynb) | Memory Systems: Long-Term Conversation Memory | No | ~25 min |
+| 40 | [40_meta_learning](notebooks/40_meta_learning.ipynb) | Meta-Learning: Adaptive Retrieval | No | ~25 min |
+| 41 | [41_federated_search](notebooks/41_federated_search.ipynb) | Federated Search: Distributed Knowledge | No | ~25 min |
+| 42 | [42_causal_reasoning](notebooks/42_causal_reasoning.ipynb) | Causal Reasoning: Chain-of-Thought Retrieval | No | ~25 min |
+| **Stage 11 — Enterprise Projects** |||||
+| 43 | [43_legal_rag](notebooks/43_legal_rag.ipynb) | Legal RAG: Contract Analysis & Compliance Checking | Yes | ~30 min |
+| 44 | [44_medical_rag](notebooks/44_medical_rag.ipynb) | Medical RAG: Literature Review | No | ~25 min |
+| 45 | [45_financial_rag](notebooks/45_financial_rag.ipynb) | Financial RAG: Regulatory Filings | No | ~25 min |
+| 46 | [46_technical_docs](notebooks/46_technical_docs.ipynb) | Technical Docs RAG: API Troubleshooting | No | ~25 min |
+| **Stage 12 — Production Apps** |||||
+| 47 | [47_customer_support](notebooks/47_customer_support.ipynb) | Customer Support RAG: Ticket Routing | No | ~25 min |
+| 48 | [48_code_assistant](notebooks/48_code_assistant.ipynb) | Code Assistant: Repository Q&A | No | ~25 min |
+| 49 | [49_research_assistant](notebooks/49_research_assistant.ipynb) | Research Assistant: Paper Synthesis | No | ~25 min |
+| 50 | [50_incident_response](notebooks/50_incident_response.ipynb) | Incident Investigation: Ops Debugging | No | ~25 min |
+| **Stage 13 — Infrastructure** |||||
+| 51 | [51_horizontal_scaling](notebooks/51_horizontal_scaling.ipynb) | Horizontal Scaling: Load and Replicas | No | ~25 min |
+| 52 | [52_caching_strategies](notebooks/52_caching_strategies.ipynb) | Caching Strategies: Multi-Level Cache | No | ~25 min |
+| 53 | [53_load_balancing](notebooks/53_load_balancing.ipynb) | Load Balancing: Traffic Distribution | No | ~25 min |
+| 54 | [54_resource_optimization](notebooks/54_resource_optimization.ipynb) | Resource Optimization: GPU/CPU Tuning | No | ~25 min |
+| 55 | [55_monitoring_dashboards](notebooks/55_monitoring_dashboards.ipynb) | Monitoring Dashboards: Metrics and SLOs | No | ~25 min |
+| 56 | [56_alert_management](notebooks/56_alert_management.ipynb) | Alert Management: SLO-Based Alerts | No | ~20 min |
+| 57 | [57_capacity_planning](notebooks/57_capacity_planning.ipynb) | Capacity Planning: Growth Forecasting | No | ~25 min |
+| 58 | [58_incident_response_ops](notebooks/58_incident_response_ops.ipynb) | Incident Response Ops: Production Debugging | No | ~25 min |
+| 59 | [59_data_security](notebooks/59_data_security.ipynb) | Data Security: Encryption and Secrets | No | ~25 min |
+| 60 | [60_prompt_injection](notebooks/60_prompt_injection.ipynb) | Prompt Injection: Retrieval Attack Surface | No | ~25 min |
+| 61 | [61_audit_compliance](notebooks/61_audit_compliance.ipynb) | Audit Compliance: SOC2 and GDPR | No | ~25 min |
+| 62 | [62_privacy_protection](notebooks/62_privacy_protection.ipynb) | Privacy Protection: Anonymization | No | ~25 min |
+| **Context Engineering Track** |||||
+| 63 | [A_window_fundamentals](notebooks/context/A_window_fundamentals.ipynb) | Context Management A — Window Fundamentals, Construction & Token Budgeting | No | ~25 min |
+| 64 | [B_compression_filtering](notebooks/context/B_compression_filtering.ipynb) | Context Management B — Compression, Pruning & Relevance Filtering | No | ~25 min |
+| 65 | [C_multiturn_memory](notebooks/context/C_multiturn_memory.ipynb) | Context Management C — Multi-Turn Conversation Memory & Staleness | No | ~25 min |
+| 66 | [D_debugging_evaluation](notebooks/context/D_debugging_evaluation.ipynb) | Context Management D — Debugging, Inspection & Quality Evaluation | No | ~25 min |
+| 67 | [E_security_observability](notebooks/context/E_security_observability.ipynb) | Context Management E — Security, Observability & Agentic Context | No | ~25 min |
+| 68 | [F_prompt_management](notebooks/context/F_prompt_management.ipynb) | Context Management F — Prompt Management: Templates, Registries & Token Budgets | No | ~25 min |
+| 69 | [G_prompt_versioning](notebooks/context/G_prompt_versioning.ipynb) | Context Management G — Prompt Versioning, A/B Testing & Rollback | No | ~25 min |
 
 ---
 
